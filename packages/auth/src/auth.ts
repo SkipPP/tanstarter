@@ -1,5 +1,5 @@
 import "@tanstack/react-start/server-only";
-import { drizzleAdapter } from "@better-auth/drizzle-adapter";
+import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
 import { db } from "@repo/db";
 import * as schema from "@repo/db/schema";
 import { resend } from "@repo/mail/resend";
@@ -82,8 +82,10 @@ export const auth = betterAuth({
     },
   },
 
-  experimental: {
-    // https://www.better-auth.com/docs/adapters/drizzle#joins-experimental
-    joins: true,
+  // https://www.better-auth.com/docs/adapters/drizzle#joins
+  advanced: {
+    database: {
+      joins: true,
+    },
   },
 });

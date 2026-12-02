@@ -99,11 +99,11 @@ CI installs from the frozen lockfile, then runs lint, the non-mutating format ch
 
 ## Issue watchlist
 
-- [Router/Start issues](https://github.com/TanStack/router/issues) - TanStack Start is in RC.
-- [Devtools releases](https://github.com/TanStack/devtools/releases) - TanStack Devtools is in alpha and may still have breaking changes.
-- [Nitro v3](https://v3.nitro.build/) - Nitro v3 remains beta and is pinned exactly.
-- [Drizzle ORM v1](https://orm.drizzle.team/docs/relations-v1-v2) - Drizzle ORM v1 remains RC and is pinned exactly for Relations v2.
-- [Better Auth releases](https://github.com/better-auth/better-auth/releases) - Better Auth 1.7 remains RC; the Relations v2 adapter is pinned through the `@better-auth/drizzle-adapter` catalog alias.
+- [Router/Start issues](https://github.com/TanStack/router/issues) - TanStack Start is stable as of 1.169+; still track regressions closely.
+- [Devtools releases](https://github.com/TanStack/devtools/releases) - TanStack Devtools remains pre-1.0 and may still have breaking changes.
+- [Nitro v3](https://v3.nitro.build/) - Still RC (no stable v3 yet). Start's Vite hosting path uses `nitro/vite`, so this starter pins the RC exactly.
+- [Drizzle ORM v1](https://orm.drizzle.team/docs/relations-v1-v2) - Still RC. Relations v2 (`defineRelations`) requires the 1.0 RC line; stable npm `latest` remains 0.45.x.
+- [Better Auth releases](https://github.com/better-auth/better-auth/releases) - Better Auth 1.7 is stable; this starter uses `@better-auth/drizzle-adapter/relations-v2` and strips unused Better Auth adapters (Prisma/Mongo) via pnpm overrides.
 
 ## Goodies
 

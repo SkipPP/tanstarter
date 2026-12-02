@@ -13,7 +13,10 @@ const greetingQueryOptions = () =>
 export const Route = createFileRoute("/_auth/app/")({
   component: AppIndex,
   loader: async ({ context }) => {
-    const greeting = await context.queryClient.ensureQueryData(greetingQueryOptions());
+    const greeting = await context.queryClient.query({
+      ...greetingQueryOptions(),
+      staleTime: "static",
+    });
 
     return {
       greeting,

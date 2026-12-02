@@ -8,7 +8,10 @@ export const Route = createFileRoute("/_guest")({
   beforeLoad: async ({ context }) => {
     const REDIRECT_URL = "/app";
 
-    const user = await context.queryClient.ensureQueryData(authQueryOptions());
+    const user = await context.queryClient.query({
+      ...authQueryOptions(),
+      staleTime: "static",
+    });
 
     if (user) {
       throw redirect({

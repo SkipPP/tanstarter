@@ -5,7 +5,6 @@ import { Toaster } from "@repo/ui/components/sonner";
 import { TooltipProvider } from "@repo/ui/components/tooltip";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import type { QueryClient } from "@tanstack/react-query";
-// import { formDevtoolsPlugin } from "@tanstack/react-form-devtools";
 import { ReactQueryDevtoolsPanel } from "@tanstack/react-query-devtools";
 import { createRootRouteWithContext, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
@@ -29,7 +28,10 @@ export const Route = createRootRouteWithContext<{
   // },
   shellComponent: RootComponent,
   beforeLoad: async ({ context }) => ({
-    theme: await context.queryClient.ensureQueryData(themeQueryOptions()),
+    theme: await context.queryClient.query({
+      ...themeQueryOptions(),
+      staleTime: "static",
+    }),
   }),
   head: () => ({
     meta: [
@@ -131,7 +133,6 @@ function RootDocument({ children }: { readonly children: React.ReactNode }) {
                 name: "TanStack Router",
                 render: <TanStackRouterDevtoolsPanel />,
               },
-              // formDevtoolsPlugin(),
             ]}
           />
         )}

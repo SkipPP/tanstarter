@@ -10,7 +10,7 @@ alwaysApply: true
   - Shared auth utilities live in `packages/auth/src/tanstack/*`.
   - In components, prefer the shared hooks (`useAuth`, `useAuthSuspense`) from `packages/auth/src/tanstack/hooks.ts` so components reuse the same auth data as route loaders.
 - **Route guards**:
-  - Protected routes live under `apps/web/src/routes/_auth/**` and are guarded by the `_auth` layout’s `beforeLoad`, which calls `ensureQueryData(authQueryOptions())`.
+  - Protected routes live under `apps/web/src/routes/_auth/**` and are guarded by the `_auth` layout’s `beforeLoad`, which calls `queryClient.query({ ...authQueryOptions(), staleTime: "static" })`.
   - The `_auth` layout exposes `{ user }` via router context; child loaders should use this context instead of refetching auth.
   - Guest-only routes live under `apps/web/src/routes/_guest/**` and are guarded by the `_guest` layout’s `beforeLoad`, which redirects authenticated users away from login/signup.
 - **Server functions and mutations**:

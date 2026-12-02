@@ -12,7 +12,7 @@ alwaysApply: true
   - Loaders run on both server and client, so they must not access server-only APIs (like `fs`, direct DB clients) directly.
   - When a loader needs server data, call a server function instead of touching server-only modules.
 - **Prefer TanStack Query for data fetching**:
-  - For read-style server functions, wrap them in TanStack Query (`queryOptions` + `ensureQueryData`) so data fetching is cached and reusable across routes and components.
+  - For read-style server functions, wrap them in TanStack Query (`queryOptions` + `queryClient.query({ ...options, staleTime: "static" })`) so data fetching is cached and reusable across routes and components.
   - Keep loader logic thin and focused on orchestrating queries rather than doing heavy work itself.
 - **Environment shaking**:
   - TanStack Start strips code from the client bundle unless it is reachable from a `createServerFn` handler.

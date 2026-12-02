@@ -1,0 +1,89 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "a4fd2b87-a1e1-4b98-a570-cbef897482ad",
+  "prevIds": [
+    "9360829f-cfbf-4bd0-bd77-93204bd2bc49"
+  ],
+  "footprints": [
+    {
+      "statementType": "rename_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "account",
+        "provider_account_id"
+      ],
+      "writes": [
+        "s|col|public.account.provider_account_id",
+        "n|col|public.account.provider_account_id",
+        "s|col|public.account.account_id",
+        "n|col|public.account.account_id"
+      ],
+      "reads": [
+        "n|tbl|public.account",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "account",
+        "account_issuer_providerAccountId_uidx"
+      ],
+      "writes": [
+        "s|idx|public.account_issuer_providerAccountId_uidx",
+        "n|idx|public.account_issuer_providerAccountId_uidx",
+        "e|idx|public.account_issuer_providerAccountId_uidx",
+        "n|rel|public.account_issuer_providerAccountId_uidx"
+      ],
+      "reads": [
+        "n|tbl|public.account",
+        "n|sch|public",
+        "e|col|public.account.issuer",
+        "e|col|public.account.account_id"
+      ],
+      "sharedWrites": [
+        "e|uniqueness|public.account.account_id.issuer"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "account",
+        "issuer"
+      ],
+      "writes": [
+        "s|col|public.account.issuer",
+        "n|col|public.account.issuer",
+        "e|col|public.account.issuer"
+      ],
+      "reads": [
+        "n|tbl|public.account",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "rename",
+      "key": "columns\u0000[\"public\",\"account\",\"provider_account_id\"]",
+      "set": {
+        "name": "account_id"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"account\",\"issuer\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"account_issuer_providerAccountId_uidx\"]"
+    }
+  ]
+}
