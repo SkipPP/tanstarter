@@ -8,6 +8,8 @@
   },
   "dependencies": {
     "@better-auth/drizzle-adapter": "catalog:",
+    "@repo/db": "workspace:*",
+    "@repo/mail": "workspace:*",
     "better-auth": "catalog:"
   },
   "devDependencies": {
@@ -16,10 +18,7 @@
     "typescript": "catalog:"
   },
   "peerDependencies": {
-    "@repo/db": "workspace:*",
-    "@repo/mail": "workspace:*",
     "@tanstack/react-query": "catalog:",
-    "@tanstack/react-start": "catalog:",
-    "drizzle-orm": "catalog:"
+    "@tanstack/react-start": "catalog:"
   }
 }

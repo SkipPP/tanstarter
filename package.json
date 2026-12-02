@@ -17,7 +17,7 @@
     "db": "pnpm --filter=@repo/db run db",
     "ui": "pnpm --filter=@repo/ui run ui",
     "ui:web": "pnpm --filter=@repo/web run ui",
-    "auth:secret": "pnpm dlx @better-auth/cli@1.4.21 secret",
+    "auth:secret": "pnpm dlx @better-auth/cli@1.7.29 secret",
     "auth:generate": "pnpm --filter=@repo/db run auth:generate",
     "skills": "pnpm dlx skills@latest"
   },
@@ -28,7 +28,6 @@
     "oxfmt": "catalog:",
     "oxlint": "catalog:",
     "oxlint-tsgolint": "catalog:",
-    "tsx": "catalog:",
     "turbo": "catalog:"
   },
   "engines": {

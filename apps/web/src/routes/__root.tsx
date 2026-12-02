@@ -1,5 +1,3 @@
-/// <reference types="vite/client" />
-
 import type { AuthQueryResult } from "@repo/auth/tanstack/queries";
 import { Toaster } from "@repo/ui/components/sonner";
 import { TooltipProvider } from "@repo/ui/components/tooltip";
@@ -21,11 +19,6 @@ export const Route = createRootRouteWithContext<{
   queryClient: QueryClient;
   user: AuthQueryResult;
 }>()({
-  // Typically we don't need the user immediately in landing pages.
-  // For protected routes with loader data, see /_auth/route.tsx
-  // beforeLoad: ({ context }) => {
-  //   context.queryClient.prefetchQuery(authQueryOptions());
-  // },
   shellComponent: RootComponent,
   beforeLoad: async ({ context }) => ({
     theme: await context.queryClient.query({

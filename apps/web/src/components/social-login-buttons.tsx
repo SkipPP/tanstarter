@@ -1,25 +1,18 @@
 import { authClient } from "@repo/auth/auth-client";
+import type { OAuthProviderId } from "@repo/auth/env";
 import { Button } from "@repo/ui/components/button";
 import { Spinner } from "@repo/ui/components/spinner";
 import { cn } from "@repo/ui/lib/utils";
-import {
-  IconBrandAppleFilled,
-  IconBrandDiscordFilled,
-  IconBrandGithubFilled,
-  IconBrandGoogleFilled,
-} from "@tabler/icons-react";
+import { IconBrandGithubFilled, IconBrandGoogleFilled } from "@tabler/icons-react";
 import React, { type ComponentType } from "react";
 import { toast } from "sonner";
-
-/** Better Auth built-in social provider IDs supported by signIn.social */
-export type SocialProviderId = "google" | "github" | "apple" | "discord";
 
 type ProviderConfig = {
   label: string;
   Icon: ComponentType<{ className?: string }>;
 };
 
-const PROVIDER_CONFIG: Record<SocialProviderId, ProviderConfig> = {
+const PROVIDER_CONFIG: Record<OAuthProviderId, ProviderConfig> = {
   google: {
     label: "Google",
     Icon: IconBrandGoogleFilled,
@@ -28,21 +21,13 @@ const PROVIDER_CONFIG: Record<SocialProviderId, ProviderConfig> = {
     label: "GitHub",
     Icon: IconBrandGithubFilled,
   },
-  apple: {
-    label: "Apple",
-    Icon: IconBrandAppleFilled,
-  },
-  discord: {
-    label: "Discord",
-    Icon: IconBrandDiscordFilled,
-  },
 };
 
 export type SocialLoginButtonsProps = {
   /** URL to redirect to after successful auth */
   callbackURL: string;
   /** Provider IDs to show. Defaults to ["google"]. Must match providers enabled in auth config. */
-  providers?: SocialProviderId[];
+  providers?: OAuthProviderId[];
   /** Action verb for button labels, e.g. "Login" or "Sign up". Defaults to "Login". */
   actionLabel?: string;
   /** Loading text shown on the submitting button. Defaults to "Logging in..." or "Signing up..." based on actionLabel. */
@@ -60,9 +45,9 @@ export function SocialLoginButtons({
   variant = "outline",
   className,
 }: SocialLoginButtonsProps) {
-  const [submittingProvider, setSubmittingProvider] = React.useState<SocialProviderId | null>(null);
+  const [submittingProvider, setSubmittingProvider] = React.useState<OAuthProviderId | null>(null);
 
-  const handleSignIn = (providerId: SocialProviderId) => {
+  const handleSignIn = (providerId: OAuthProviderId) => {
     setSubmittingProvider(providerId);
 
     const config = PROVIDER_CONFIG[providerId];
