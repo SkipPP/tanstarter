@@ -7,9 +7,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@repo/ui/components/empty";
-import { InputGroup, InputGroupInput, InputGroupAddon } from "@repo/ui/components/input-group";
-import { Kbd } from "@repo/ui/components/kbd";
-import { IconAlertCircle, IconSearch } from "@tabler/icons-react";
+import { IconAlertCircle } from "@tabler/icons-react";
 import { Link } from "@tanstack/react-router";
 
 export function NotFound() {
@@ -23,33 +21,18 @@ export function NotFound() {
         <EmptyTitle>404 - Not Found</EmptyTitle>
 
         <EmptyDescription>
-          The page you&apos;re looking for doesn&apos;t exist. Try searching for what you need
-          below.
+          The page you&apos;re looking for doesn&apos;t exist or may have been moved.
         </EmptyDescription>
       </EmptyHeader>
 
-      <EmptyContent className="flex-col items-center justify-center gap-2">
-        <InputGroup>
-          <InputGroupInput placeholder="Try searching for pages..." />
+      <EmptyContent className="flex-row items-center justify-center gap-2">
+        <Button type="button" onClick={() => window.history.back()}>
+          Go Back
+        </Button>
 
-          <InputGroupAddon>
-            <IconSearch />
-          </InputGroupAddon>
-
-          <InputGroupAddon align="inline-end">
-            <Kbd>/</Kbd>
-          </InputGroupAddon>
-        </InputGroup>
-
-        <div className="flex flex-row justify-center gap-2">
-          <Button type="button" onClick={() => window.history.back()}>
-            Go Back
-          </Button>
-
-          <Button asChild variant="outline">
-            <Link to="/app">Home</Link>
-          </Button>
-        </div>
+        <Button asChild variant="outline">
+          <Link to="/app">Home</Link>
+        </Button>
       </EmptyContent>
     </Empty>
   );
@@ -61,7 +44,7 @@ export function DefaultNotFound() {
       <section className="flex flex-col gap-4 p-10">
         <div className="flex justify-start gap-2">
           <Link to="/" className="flex items-center gap-2 font-medium">
-            <img src="/logo-partitio-blanc.png" alt="Tanstarter" className="h-9 w-full" />
+            <img src="/logo-partitio-blanc.png" alt="TanStarter" className="h-9 w-auto" />
           </Link>
         </div>
 
@@ -76,33 +59,18 @@ export function DefaultNotFound() {
                 <EmptyTitle>404 - Not Found</EmptyTitle>
 
                 <EmptyDescription>
-                  The page you&apos;re looking for doesn&apos;t exist. Try searching for what you
-                  need below.
+                  The page you&apos;re looking for doesn&apos;t exist or may have been moved.
                 </EmptyDescription>
               </EmptyHeader>
 
-              <EmptyContent className="flex-col items-center justify-center gap-2">
-                <InputGroup>
-                  <InputGroupInput placeholder="Try searching for pages..." />
+              <EmptyContent className="flex-row items-center justify-center gap-2">
+                <Button type="button" onClick={() => window.history.back()}>
+                  Go Back
+                </Button>
 
-                  <InputGroupAddon>
-                    <IconSearch />
-                  </InputGroupAddon>
-
-                  <InputGroupAddon align="inline-end">
-                    <Kbd>/</Kbd>
-                  </InputGroupAddon>
-                </InputGroup>
-
-                <div className="flex flex-row justify-center gap-2">
-                  <Button type="button" onClick={() => window.history.back()}>
-                    Go Back
-                  </Button>
-
-                  <Button asChild variant="outline">
-                    <Link to="/">Home</Link>
-                  </Button>
-                </div>
+                <Button asChild variant="outline">
+                  <Link to="/">Home</Link>
+                </Button>
               </EmptyContent>
             </Empty>
           </div>
@@ -112,7 +80,7 @@ export function DefaultNotFound() {
       <section className="relative hidden lg:block">
         <img
           src="/background-login.jpg"
-          alt="Background login"
+          alt=""
           className="absolute inset-0 h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
         />
       </section>

@@ -1,4 +1,4 @@
-import { AuthQueryResult } from "@repo/auth/tanstack/queries";
+import type { AuthQueryResult } from "@repo/auth/tanstack/queries";
 import { Avatar, AvatarFallback, AvatarImage } from "@repo/ui/components/avatar";
 import {
   DropdownMenu,
