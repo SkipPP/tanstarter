@@ -1,5 +1,7 @@
 /**
- * Restricts redirects to same-app relative paths (blocks open redirects).
+ * Restricts post-auth redirects to same-app relative paths (blocks open redirects).
+ *
+ * Used by `_auth` → `/login?redirect=…` and by login/signup/OAuth callback URLs.
  */
 function hasUnsafeRedirectCharacter(value: string): boolean {
   return [...value].some((character) => {

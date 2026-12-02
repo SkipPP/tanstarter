@@ -3,6 +3,7 @@ import { createFileRoute, Link, Outlet, redirect, useRouteContext } from "@tanst
 import { z } from "zod";
 
 import { ThemeToggle } from "@/components/theme-toggle";
+import { ensureQueryData } from "@/lib/ensure-query";
 import { safeInternalRedirectPath } from "@/lib/safe-redirect";
 
 const guestSearchSchema = z.object({
@@ -18,10 +19,7 @@ export const Route = createFileRoute("/_guest")({
   beforeLoad: async ({ context, search, location }) => {
     const redirectUrl = safeInternalRedirectPath(search.redirect ?? "/app");
 
-    const user = await context.queryClient.query({
-      ...authQueryOptions(),
-      staleTime: "static",
-    });
+    const user = await ensureQueryData(context.queryClient, authQueryOptions());
 
     if (user && !AUTHED_GUEST_PATHS.has(location.pathname)) {
       throw redirect({ href: redirectUrl });
