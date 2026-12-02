@@ -25,10 +25,13 @@ catalog:
   better-auth: ^1.7.29
   class-variance-authority: ^0.7.1
   clsx: ^2.1.1
+  # Drizzle 1.0 (Relations v2) is still RC; stable latest remains 0.45.x.
   drizzle-kit: 1.0.0-rc.6
   drizzle-orm: 1.0.0-rc.6
   eslint-plugin-turbo: ^2.11.13
+  # Nitro v3 is still RC; TanStack Start hosting docs use nitro/vite.
   nitro: 3.0.261103-rc
+  # Peer range of @vitejs/plugin-react is currently <0.157.0.
   oxc-transform-react: 0.156.0
   oxfmt: ^0.81.0
   oxlint: ^1.96.0
@@ -51,18 +54,31 @@ catalog:
 
 catalogMode: prefer
 
-ignoredOptionalDependencies:
-  - "@electric-sql/pglite"
-  - "@prisma/client"
-  - "@types/mssql"
-  - mongodb
-  - mssql
-  - mysql2
-  - prisma
-  - solid-js
-  - valibot
-
 overrides:
+  # Keep Better Auth adapters we actually use; drop the rest so Prisma/Mongo
+  # never enter the install graph. better-auth hard-depends on every adapter.
+  'better-auth>@better-auth/prisma-adapter': '-'
+  'better-auth>@better-auth/mongo-adapter': '-'
+
+  # Drop unused DB/runtime optionals pulled as optional deps / peers.
+  '@electric-sql/pglite:optional': '-'
+  '@electric-sql/pglite:peer': '-'
+  '@prisma/client:optional': '-'
+  '@prisma/client:peer': '-'
+  '@types/mssql:optional': '-'
+  '@types/mssql:peer': '-'
+  'mongodb:optional': '-'
+  'mongodb:peer': '-'
+  'mssql:optional': '-'
+  'mssql:peer': '-'
+  'mysql2:optional': '-'
+  'mysql2:peer': '-'
+  'prisma:optional': '-'
+  'prisma:peer': '-'
+  'valibot:optional': '-'
+  'valibot:peer': '-'
+
+  # Existing security / compatibility pins.
   '@better-auth/drizzle-adapter': "catalog:"
   '@emnapi/core': 2.0.0-alpha.3
   '@emnapi/runtime': 2.0.0-alpha.3
@@ -72,23 +88,18 @@ overrides:
   cross-spawn: 7.1.2
   effect: 4.2.0
   esbuild: 0.28.1
-  fast-uri: 3.1.4
   hono: 4.12.27
   js-yaml: 4.3.0
   lodash: 4.18.1
   postcss: 8.5.18
-  shell-quote: 1.10.0
   uuid: 11.1.1
-  valibot: 1.4.2
 
 peerDependencyRules:
   allowedVersions:
     drizzle-orm: ">=1.0.0-beta.1"
 
 allowBuilds:
-  '@prisma/engines': true
   esbuild: true
-  prisma: true
 
 minimumReleaseAgeExclude:
   - '@vitejs/plugin-react@6.3.1'
