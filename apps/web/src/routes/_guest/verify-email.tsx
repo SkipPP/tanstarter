@@ -53,7 +53,7 @@ function VerifyEmailForm({ className, ...props }: React.ComponentPropsWithoutRef
             description: "Redirecting you to the dashboard...",
           });
 
-          await navigate({ to: callbackURL });
+          await navigate({ href: callbackURL });
         },
         onError: ({ error }) => {
           const message =

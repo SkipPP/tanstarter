@@ -95,6 +95,10 @@ The [Vite config](./apps/web/vite.config.ts) uses the official Nitro v3 beta. Co
 
 Refer to the [TanStack Start hosting docs](https://tanstack.com/start/latest/docs/framework/react/guide/hosting) for deploying to other platforms.
 
+### Auth rate limiting
+
+Better Auth rate limiting defaults to **in-memory** storage (`SERVER_AUTH_RATE_LIMIT_STORAGE` unset or `memory`). That is fine for a single Node process. For multi-instance production, set `SERVER_AUTH_RATE_LIMIT_STORAGE=database` (after adding Better Auth’s `rateLimit` table with `pnpm auth:generate` + a Drizzle migration) or `secondary-storage` if you wire Redis / another secondary store. See [Better Auth rate limit](https://www.better-auth.com/docs/concepts/rate-limit).
+
 CI installs from the frozen lockfile, then runs lint, the non-mutating format check, the production build, and a production dependency audit that blocks critical advisories. Pre-GA framework dependencies can still report upstream high-severity advisories, so review the full `pnpm audit --prod` output during dependency updates. CI uses non-sensitive placeholder environment values; runtime secrets must still be supplied by the deployment platform.
 
 ## Issue watchlist

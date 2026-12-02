@@ -9,7 +9,13 @@ import { IconDeviceDesktop, IconMoon, IconSun } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouteContext, useRouter } from "@tanstack/react-router";
 
-import { setThemeServerFn, themeQueryOptions, type Theme } from "@/lib/theme";
+import {
+  resolveThemePreference,
+  setThemeServerFn,
+  themeQueryOptions,
+  type ThemePreference,
+  type ThemeState,
+} from "@/lib/theme";
 
 interface ThemeToggleProps {
   className?: React.ComponentProps<"button">["className"];
@@ -40,10 +46,22 @@ export function ThemeToggle({ className, variant = "secondary", size = "icon" }:
   const router = useRouter();
   const queryClient = useQueryClient();
   const { theme } = useRouteContext({ from: "__root__" });
+  const preference = theme.preference;
 
-  async function toggleTheme(theme: Theme) {
-    await setThemeServerFn({ data: theme });
-    queryClient.setQueryData(themeQueryOptions().queryKey, theme);
+  async function toggleTheme(next: ThemePreference) {
+    await setThemeServerFn({ data: next });
+
+    const preferredScheme =
+      typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+
+    const nextState: ThemeState = {
+      preference: next,
+      resolved: resolveThemePreference(next, preferredScheme),
+    };
+
+    queryClient.setQueryData(themeQueryOptions().queryKey, nextState);
     await router.invalidate();
   }
 
@@ -53,21 +71,21 @@ export function ThemeToggle({ className, variant = "secondary", size = "icon" }:
         <Button variant={variant} size={size}>
           <IconMoon
             className={`absolute h-[1.2rem] w-[1.2rem] transition-all ${
-              theme === "system"
+              preference === "system"
                 ? "scale-0 -rotate-90"
                 : "scale-100 rotate-0 dark:scale-0 dark:-rotate-90"
             }`}
           />
           <IconSun
             className={`absolute h-[1.2rem] w-[1.2rem] transition-all ${
-              theme === "system"
+              preference === "system"
                 ? "scale-0 rotate-90"
                 : "scale-0 rotate-90 dark:scale-100 dark:rotate-0"
             }`}
           />
           <IconDeviceDesktop
             className={`absolute h-[1.2rem] w-[1.2rem] transition-all ${
-              theme === "system" ? "scale-100 rotate-0" : "scale-0 -rotate-90"
+              preference === "system" ? "scale-100 rotate-0" : "scale-0 -rotate-90"
             }`}
           />
 
@@ -77,21 +95,21 @@ export function ThemeToggle({ className, variant = "secondary", size = "icon" }:
 
       <DropdownMenuContent align="end">
         <DropdownMenuCheckboxItem
-          checked={theme === "light"}
+          checked={preference === "light"}
           onCheckedChange={(v) => v && toggleTheme("light")}
         >
           Light
         </DropdownMenuCheckboxItem>
 
         <DropdownMenuCheckboxItem
-          checked={theme === "dark"}
+          checked={preference === "dark"}
           onCheckedChange={(v) => v && toggleTheme("dark")}
         >
           Dark
         </DropdownMenuCheckboxItem>
 
         <DropdownMenuCheckboxItem
-          checked={theme === "system"}
+          checked={preference === "system"}
           onCheckedChange={(v) => v && toggleTheme("system")}
         >
           System

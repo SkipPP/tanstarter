@@ -3,7 +3,6 @@ import { Avatar, AvatarFallback, AvatarImage } from "@repo/ui/components/avatar"
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -15,12 +14,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@repo/ui/components/sidebar";
-import {
-  IconCreditCard,
-  IconNotification,
-  IconSelector,
-  IconUserCircle,
-} from "@tabler/icons-react";
+import { IconSelector } from "@tabler/icons-react";
 
 import { SignOutButton } from "@/components/sign-out-button";
 
@@ -75,25 +69,6 @@ export function NavUser({ user }: { user: AuthQueryResult }) {
                 </div>
               </div>
             </DropdownMenuLabel>
-
-            <DropdownMenuSeparator />
-
-            <DropdownMenuGroup>
-              <DropdownMenuItem>
-                <IconUserCircle />
-                Account
-              </DropdownMenuItem>
-
-              <DropdownMenuItem>
-                <IconCreditCard />
-                Billing
-              </DropdownMenuItem>
-
-              <DropdownMenuItem>
-                <IconNotification />
-                Notifications
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
 
             <DropdownMenuSeparator />
 

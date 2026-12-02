@@ -24,13 +24,20 @@
   // use LF line endings
   "files.eol": "\n",
 
+  // Use the workspace TypeScript (catalog) so package.json "exports" +
+  // QueryClient#query resolve the same way as pnpm/oxlint — not the editor's
+  // older bundled TS, which often shows "No file found" on Ctrl+click.
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
+
   // disable prettier & eslint for oxc + oxfmt
   "prettier.enable": false,
   "eslint.enable": false,
   "oxc.enable": true,
 
-  // type-aware linting
+  // type-aware linting — point at the app tsconfig (repo has no single-root sources)
   "oxc.typeAware": true,
+  "oxc.tsConfigPath": "apps/web/tsconfig.json",
 
   // set oxfmt as default formatter for json, ts, tsx, js, jsx, html, css
   "[json][jsonc][typescript][typescriptreact][javascript][javascriptreact][html][css]": {

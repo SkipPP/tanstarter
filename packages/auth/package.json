@@ -4,7 +4,13 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./*": "./src/*.ts"
+    "./auth": "./src/auth.ts",
+    "./auth-client": "./src/auth-client.ts",
+    "./env": "./src/env.ts",
+    "./tanstack/functions": "./src/tanstack/functions.ts",
+    "./tanstack/queries": "./src/tanstack/queries.ts",
+    "./tanstack/middleware": "./src/tanstack/middleware.ts",
+    "./tanstack/hooks": "./src/tanstack/hooks.ts"
   },
   "dependencies": {
     "@better-auth/drizzle-adapter": "catalog:",

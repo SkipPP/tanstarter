@@ -3,6 +3,13 @@ packages:
   - packages/*
   - tooling/*
 
+# Hoist so the editor (workspace root) can resolve these without walking
+# apps/web/node_modules → .pnpm virtual store. Fixes Ctrl+click "No file found"
+# on `@tanstack/*` when the TS language service uses an older/bundled SDK.
+publicHoistPattern:
+  - '@tanstack/*'
+  - typescript
+
 catalog:
   '@better-auth/drizzle-adapter': ^1.7.29
   '@fontsource-variable/inter': ^5.3.0

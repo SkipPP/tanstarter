@@ -2,7 +2,8 @@ import "@tanstack/react-start/server-only";
 import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
 import { db } from "@repo/db";
 import * as schema from "@repo/db/schema";
-import { resend } from "@repo/mail/resend";
+import { sendEmail } from "@repo/mail/resend";
+import { resetPasswordEmailHtml, verificationEmailHtml } from "@repo/mail/templates";
 import { betterAuth } from "better-auth/minimal";
 import { tanstackStartCookies } from "better-auth/tanstack-start";
 
@@ -11,8 +12,19 @@ import { getOAuthProviders, requireEnv, requireHttpUrl } from "./env";
 const env = requireEnv(["VITE_BASE_URL", "SERVER_AUTH_SECRET", "SERVER_MAIL_FROM"]);
 const baseURL = requireHttpUrl("VITE_BASE_URL", env.VITE_BASE_URL);
 const socialProviders = getOAuthProviders();
-const escapeHtmlAttribute = (value: string) =>
-  value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
+
+/**
+ * Rate-limit storage:
+ * - `memory` (default here): fine for single-node / local / SSRless-dev.
+ * - For multi-instance production, switch to `database` (add Better Auth's
+ *   `rateLimit` table via `pnpm auth:generate`) or `secondary-storage` (Redis).
+ * @see https://www.better-auth.com/docs/concepts/rate-limit
+ */
+const rateLimitStorage =
+  process.env.SERVER_AUTH_RATE_LIMIT_STORAGE === "database" ||
+  process.env.SERVER_AUTH_RATE_LIMIT_STORAGE === "secondary-storage"
+    ? process.env.SERVER_AUTH_RATE_LIMIT_STORAGE
+    : "memory";
 
 export const auth = betterAuth({
   baseURL,
@@ -20,7 +32,7 @@ export const auth = betterAuth({
   trustedOrigins: [baseURL],
   rateLimit: {
     enabled: true,
-    storage: "memory",
+    storage: rateLimitStorage,
     window: 60,
     max: 100,
     customRules: {
@@ -60,11 +72,11 @@ export const auth = betterAuth({
     requireEmailVerification: true,
     resetPasswordTokenExpiresIn: 3600, // 1 hour
     sendResetPassword: async ({ user, url }) => {
-      await resend.emails.send({
+      await sendEmail({
         from: env.SERVER_MAIL_FROM,
         to: user.email,
         subject: "TANSTARTER - Reset your password",
-        html: `<p>Reset your password by clicking <a href="${escapeHtmlAttribute(url)}">here</a></p>`,
+        html: resetPasswordEmailHtml(url),
       });
     },
   },
@@ -73,11 +85,11 @@ export const auth = betterAuth({
     autoSignInAfterVerification: true,
     expiresIn: 3600, // 1 hour
     sendVerificationEmail: async ({ user, url }) => {
-      await resend.emails.send({
+      await sendEmail({
         from: env.SERVER_MAIL_FROM,
         to: user.email,
         subject: "TANSTARTER - Verify your email",
-        html: `<p>Verify your email by clicking <a href="${escapeHtmlAttribute(url)}">here</a></p>`,
+        html: verificationEmailHtml(url),
       });
     },
   },
