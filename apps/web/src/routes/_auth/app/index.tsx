@@ -2,8 +2,8 @@ import { useAuthSuspense } from "@repo/auth/tanstack/hooks";
 import { queryOptions } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 
-import { $getFreshSessionEmail, $getGreeting } from "@/lib/example-protected-server";
 import { ensureQueryData } from "@/lib/ensure-query";
+import { $getFreshSessionEmail, $getGreeting } from "@/lib/example-protected-server";
 
 const greetingQueryOptions = () =>
   queryOptions({
