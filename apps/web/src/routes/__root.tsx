@@ -7,6 +7,7 @@ import { ReactQueryDevtoolsPanel } from "@tanstack/react-query-devtools";
 import { createRootRouteWithContext, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 
+import { ThemeSync } from "@/components/theme-sync";
 import { themeQueryOptions } from "@/lib/theme";
 
 import appCss from "@/styles.css?url";
@@ -105,15 +106,16 @@ function RootDocument({ children }: { readonly children: React.ReactNode }) {
   const { theme } = Route.useRouteContext();
 
   return (
-    <html lang="en" className={theme}>
+    <html lang="en" className={theme.resolved}>
       <head>
         <HeadContent />
       </head>
 
       <body>
+        <ThemeSync preference={theme.preference} />
         <TooltipProvider>{children}</TooltipProvider>
 
-        <Toaster richColors theme={theme} />
+        <Toaster richColors theme={theme.preference} />
 
         {import.meta.env.DEV && (
           <TanStackDevtools

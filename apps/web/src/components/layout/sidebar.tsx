@@ -9,70 +9,20 @@ import {
   SidebarMenuItem,
   SidebarRail,
 } from "@repo/ui/components/sidebar";
-import {
-  IconChartBar,
-  IconDashboard,
-  IconDatabase,
-  IconFileWord,
-  IconFolder,
-  IconInnerShadowTop,
-  IconListDetails,
-  IconReport,
-  IconUsers,
-} from "@tabler/icons-react";
+import { IconDashboard, IconInnerShadowTop } from "@tabler/icons-react";
 import { Link } from "@tanstack/react-router";
 import * as React from "react";
 
-import { NavDocuments } from "@/components/layout/nav-documents";
 import { NavMain } from "@/components/layout/nav-main";
 import { NavUser } from "@/components/layout/nav-user";
 
-const data = {
-  navMain: [
-    {
-      title: "Dashboard",
-      url: "/app",
-      icon: IconDashboard,
-    },
-    {
-      title: "Lifecycle",
-      url: "/app",
-      icon: IconListDetails,
-    },
-    {
-      title: "Analytics",
-      url: "/app",
-      icon: IconChartBar,
-    },
-    {
-      title: "Projects",
-      url: "/app",
-      icon: IconFolder,
-    },
-    {
-      title: "Team",
-      url: "/app",
-      icon: IconUsers,
-    },
-  ],
-  documents: [
-    {
-      name: "Data Library",
-      url: "/app",
-      icon: IconDatabase,
-    },
-    {
-      name: "Reports",
-      url: "/app",
-      icon: IconReport,
-    },
-    {
-      name: "Word Assistant",
-      url: "/app",
-      icon: IconFileWord,
-    },
-  ],
-};
+const navMain = [
+  {
+    title: "Dashboard",
+    url: "/app",
+    icon: IconDashboard,
+  },
+];
 
 interface AppSidebarProps extends React.ComponentProps<typeof Sidebar> {
   user: AuthQueryResult;
@@ -95,8 +45,7 @@ export function AppSidebar({ user, ...props }: AppSidebarProps) {
       </SidebarHeader>
 
       <SidebarContent>
-        <NavMain items={data.navMain} />
-        <NavDocuments items={data.documents} />
+        <NavMain items={navMain} />
       </SidebarContent>
 
       <SidebarFooter>

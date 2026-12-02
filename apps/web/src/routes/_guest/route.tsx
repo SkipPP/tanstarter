@@ -1,26 +1,34 @@
 import { authQueryOptions } from "@repo/auth/tanstack/queries";
 import { createFileRoute, Link, Outlet, redirect, useRouteContext } from "@tanstack/react-router";
+import { z } from "zod";
 
 import { ThemeToggle } from "@/components/theme-toggle";
+import { safeInternalRedirectPath } from "@/lib/safe-redirect";
+
+const guestSearchSchema = z.object({
+  redirect: z.string().optional().catch(undefined),
+});
+
+/** Paths that authenticated users may still open (token-based flows). */
+const AUTHED_GUEST_PATHS = new Set(["/verify-email", "/reset-password"]);
 
 export const Route = createFileRoute("/_guest")({
   component: RouteComponent,
-  beforeLoad: async ({ context }) => {
-    const REDIRECT_URL = "/app";
+  validateSearch: guestSearchSchema,
+  beforeLoad: async ({ context, search, location }) => {
+    const redirectUrl = safeInternalRedirectPath(search.redirect ?? "/app");
 
     const user = await context.queryClient.query({
       ...authQueryOptions(),
       staleTime: "static",
     });
 
-    if (user) {
-      throw redirect({
-        to: REDIRECT_URL,
-      });
+    if (user && !AUTHED_GUEST_PATHS.has(location.pathname)) {
+      throw redirect({ href: redirectUrl });
     }
 
     return {
-      redirectUrl: REDIRECT_URL,
+      redirectUrl,
     };
   },
   head: () => ({
@@ -42,7 +50,7 @@ function RouteComponent() {
         <div className="flex justify-start gap-2">
           <Link to="/" className="flex items-center gap-2 font-medium">
             <img
-              src={theme === "dark" ? "/logo-partitio-blanc.png" : "/logo-partitio.png"}
+              src={theme.resolved === "dark" ? "/logo-partitio-blanc.png" : "/logo-partitio.png"}
               alt="TanStarter"
               width="400"
               height="108"

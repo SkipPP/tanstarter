@@ -132,7 +132,7 @@ function LoginForm({ className, ...props }: React.ComponentPropsWithoutRef<"form
                   to="/forgot-password"
                   className="ml-auto text-xs text-muted-foreground hover:underline"
                 >
-                  Forgot password ?
+                  Forgot password?
                 </Link>
               }
             />
@@ -155,8 +155,11 @@ function LoginForm({ className, ...props }: React.ComponentPropsWithoutRef<"form
 
         <Field className="w-fit self-center">
           <Button asChild variant="link" size="sm" className="text-muted-foreground underline">
-            <Link to="/signup">
-              <IconArrowRight /> Don't have an account ? Sign up
+            <Link
+              to="/signup"
+              search={safeRedirectUrl === "/app" ? undefined : { redirect: safeRedirectUrl }}
+            >
+              <IconArrowRight /> Don't have an account? Sign up
             </Link>
           </Button>
         </Field>

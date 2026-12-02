@@ -148,8 +148,11 @@ function SignupForm({ className, ...props }: React.ComponentPropsWithoutRef<"for
 
         <Field className="w-fit self-center">
           <Button asChild variant="link" size="sm" className="text-muted-foreground underline">
-            <Link to="/login">
-              <IconArrowLeft /> Already have an account ? Sign in
+            <Link
+              to="/login"
+              search={safeRedirectUrl === "/app" ? undefined : { redirect: safeRedirectUrl }}
+            >
+              <IconArrowLeft /> Already have an account? Sign in
             </Link>
           </Button>
         </Field>
