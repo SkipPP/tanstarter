@@ -2,7 +2,6 @@ import { useAuthSuspense } from "@repo/auth/tanstack/hooks";
 import { queryOptions } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 
-import { ensureQueryData } from "@/lib/ensure-query";
 import { $getFreshSessionEmail, $getGreeting } from "@/lib/example-protected-server";
 
 const greetingQueryOptions = () =>
@@ -23,8 +22,14 @@ export const Route = createFileRoute("/_auth/app/")({
   component: AppIndex,
   loader: async ({ context }) => {
     const [greeting, freshSession] = await Promise.all([
-      ensureQueryData(context.queryClient, greetingQueryOptions()),
-      ensureQueryData(context.queryClient, freshSessionQueryOptions()),
+      context.queryClient.query({
+        ...greetingQueryOptions(),
+        staleTime: "static",
+      }),
+      context.queryClient.query({
+        ...freshSessionQueryOptions(),
+        staleTime: "static",
+      }),
     ]);
 
     return {

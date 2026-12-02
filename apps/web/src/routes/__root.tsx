@@ -8,7 +8,6 @@ import { createRootRouteWithContext, HeadContent, Outlet, Scripts } from "@tanst
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 
 import { ThemeSync } from "@/components/theme-sync";
-import { ensureQueryData } from "@/lib/ensure-query";
 import { themeQueryOptions } from "@/lib/theme";
 
 import appCss from "@/styles.css?url";
@@ -23,7 +22,10 @@ export const Route = createRootRouteWithContext<{
 }>()({
   shellComponent: RootComponent,
   beforeLoad: async ({ context }) => ({
-    theme: await ensureQueryData(context.queryClient, themeQueryOptions()),
+    theme: await context.queryClient.query({
+      ...themeQueryOptions(),
+      staleTime: "static",
+    }),
   }),
   head: () => ({
     meta: [
