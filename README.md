@@ -99,11 +99,11 @@ CI installs from the frozen lockfile, then runs lint, the non-mutating format ch
 
 ## Issue watchlist
 
-- [Router/Start issues](https://github.com/TanStack/router/issues) - TanStack Start is in RC.
-- [Devtools releases](https://github.com/TanStack/devtools/releases) - TanStack Devtools is in alpha and may still have breaking changes.
-- [Nitro v3](https://v3.nitro.build/) - Nitro v3 remains beta and is pinned exactly.
+- [Router/Start issues](https://github.com/TanStack/router/issues) - TanStack Start is stable as of 1.169+; still track regressions closely.
+- [Devtools releases](https://github.com/TanStack/devtools/releases) - TanStack Devtools remains pre-1.0 and may still have breaking changes.
+- [Nitro v3](https://v3.nitro.build/) - Nitro v3 remains RC and is pinned exactly (`nitro/vite`).
 - [Drizzle ORM v1](https://orm.drizzle.team/docs/relations-v1-v2) - Drizzle ORM v1 remains RC and is pinned exactly for Relations v2.
-- [Better Auth releases](https://github.com/better-auth/better-auth/releases) - Better Auth 1.7 remains RC; the Relations v2 adapter is pinned through the `@better-auth/drizzle-adapter` catalog alias.
+- [Better Auth releases](https://github.com/better-auth/better-auth/releases) - Better Auth 1.7 is stable; this starter uses `@better-auth/drizzle-adapter/relations-v2` with Drizzle Relations v2.
 
 ## Goodies
 
